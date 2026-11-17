@@ -109,6 +109,7 @@
           username = "chris";
           baseModules = [
             ./nixpkgs/emacs.nix
+            ./nixpkgs/fonts.nix
             ./nixpkgs/profiles/personal.nix
             ./nixpkgs/modules/dev.nix
             ./nixpkgs/modules/lang-clojure.nix

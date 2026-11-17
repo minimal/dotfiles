@@ -23,6 +23,15 @@ in {
     VISUAL = "nvim";
   };
 
+  # Registers ~/.nix-profile/share/fonts with fontconfig.
+  fonts.fontconfig.enable = true;
+
+  # egui (rexy) and other fontdb-based apps scan ~/.local/share/fonts directly
+  # and never read fontconfig. Link the profile's fonts there so both paths
+  # find them, whatever shell the app was started from.
+  home.file.".local/share/fonts".source =
+    config.lib.file.mkOutOfStoreSymlink "${HOME}/.nix-profile/share/fonts";
+
   # Executables rather than aliases so non-interactive bash (pi's tool shell,
   # where zsh aliases never expand) can use them too.
   home.file."bin/pbcopy".source = ../bin/pbcopy;
