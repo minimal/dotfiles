@@ -48,7 +48,13 @@ in {
         # Lightweight pi for local models: only extensions with zero/low tool tokens
         pi-local =
           "pi --no-extensions"
+          + " -e builtin:llama.cpp"
+          + " -e builtin:codemode"
+          + " -e builtin:mcp"
+          + " -e builtin:tool-search"
+          + " -e npm:@earendil-works/pi-coding-agent"
           + " -e npm:pi-sandbox"
+          + " -e npm:@aliou/pi-processes"
           + " -e npm:pi-vim"
           + " -e npm:@juicesharp/rpiv-btw"
           + " -e npm:pi-context-usage"
@@ -57,9 +63,12 @@ in {
           + " -e npm:pi-token-speed"
           + " -e npm:@juicesharp/rpiv-todo"
           + " -e npm:@sting8k/pi-vcc"
+          + " -e npm:pi-md-export"
+          + " -e npm:pi-model-pick"
           + " -e ${HOME}/.pi/agent/extensions/pi-tool-classifier/index.ts"
           + " -e ${HOME}/.pi/agent/extensions/agent-sessions-pi-live/index.ts"
-          + " -e ${HOME}/.pi/agent/extensions/context-monitor.ts";
+          + " -e ${HOME}/.pi/agent/extensions/context-monitor.ts"
+          + " -e ${HOME}/.pi/agent/extensions/BenjaminBilbro/pi-subagent";
       };
       initContent = ''
         . ${HOME}/.nix-profile/etc/profile.d/nix.sh
