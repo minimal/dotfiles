@@ -136,7 +136,11 @@
     (is (= [] (nus/compiling-drvs []))))
   (testing "packages from a flake input are not cache misses"
     (is (= [] (nus/compiling-drvs
-               ["p3bijqrscrhg8hlk2kirk3r7gsifsrg7-emacs-lsp-booster-0.2.1.drv"])))))
+               ["p3bijqrscrhg8hlk2kirk3r7gsifsrg7-emacs-lsp-booster-0.2.1.drv"]))))
+  (testing "private font packages are not cache misses"
+    (is (= [] (nus/compiling-drvs
+               ["p3bijqrscrhg8hlk2kirk3r7gsifsrg7-pragmatapro-unstable-2021-05-19.drv"
+                "p3bijqrscrhg8hlk2kirk3r7gsifsrg7-equity-unstable-2021-10.drv"])))))
 
 (deftest input-date
   (let [lock {"nodes" {"home-manager" {"locked" {"lastModified" 1705708800}}}}]

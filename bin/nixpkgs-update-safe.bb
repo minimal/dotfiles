@@ -50,9 +50,10 @@
 (def skip-list-file ".nix-skip-commits")
 
 (def flake-package-re
-  "Packages that come from a flake input, not from nixpkgs. They always build
-   locally, so they are not a binary-cache miss. Add new flake packages here."
-  #"^[a-z0-9]{32}-emacs-lsp-booster-")
+  "Packages that are not in the binary cache and do not compile: flake inputs
+   and private packages (fonts in nixpkgs/pkgs). They always build locally, so
+   they are not a binary-cache miss. Add new ones here."
+  #"^[a-z0-9]{32}-(emacs-lsp-booster|pragmatapro|equity)-")
 
 (def channel-max-tries
   "Max older channel releases to try when the newest is not cached."
