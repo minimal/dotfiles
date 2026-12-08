@@ -79,7 +79,7 @@ nix-format:
     alejandra .
 
 doom-update-flake: _nix-flake-lock
-    nix flake update doom-emacs
+    nix flake update doom-emacs doom-modules
 
 doom-update-sync: doom-update-flake hm-switch
     doom-sync-git

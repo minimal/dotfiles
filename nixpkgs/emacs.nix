@@ -14,9 +14,23 @@ let
       mkdir -p $HOME/.emacs.d
       git -C $HOME/.emacs.d init
     fi
+    modules=$HOME/.emacs.d/sources/doom+
+    changed=
     if [ $(git -C $HOME/.emacs.d rev-parse HEAD) != ${pkgs.doomEmacsRevision} ]; then
       git -C $HOME/.emacs.d fetch https://github.com/doomemacs/doomemacs.git || true
       git -C $HOME/.emacs.d checkout ${pkgs.doomEmacsRevision} || true
+      changed=1
+    fi
+    # Keep doom+ modules in step with core; doom sync does not update them.
+    if [ "$(git -C "$modules" rev-parse HEAD 2>/dev/null)" != ${pkgs.doomModulesRevision} ]; then
+      if [ ! -d "$modules/.git" ]; then
+        git clone https://github.com/doomemacs/modules.git "$modules" || true
+      fi
+      git -C "$modules" fetch origin || true
+      git -C "$modules" checkout --detach ${pkgs.doomModulesRevision} || true
+      changed=1
+    fi
+    if [ -n "$changed" ]; then
       YES=1 FORCE=1 $HOME/.emacs.d/bin/doom sync -u -e || true
     fi
   '';

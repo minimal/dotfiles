@@ -23,17 +23,34 @@
     "doom-emacs": {
       "flake": false,
       "locked": {
-        "lastModified": 1795729973,
-        "narHash": "sha256-Xri3Dh1AJ9Mq/eFFx0WbnzJm6wwm1pg2N1YtmJMROVs=",
+        "lastModified": 1796344406,
+        "narHash": "sha256-L54og8T3cpsLbnA5b+GADKopV/j6+IMCk+Ayp+Y49JM=",
         "owner": "doomemacs",
         "repo": "doomemacs",
-        "rev": "6d98984005f85136851613be0541c63547d41dd4",
+        "rev": "8f3d0d4b99f0002595f0e99dea68933834c62660",
         "type": "github"
       },
       "original": {
         "owner": "doomemacs",
         "ref": "master",
         "repo": "doomemacs",
+        "type": "github"
+      }
+    },
+    "doom-modules": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796338941,
+        "narHash": "sha256-xmVWedJkGLrkruLMw8AnUNtKAM8Wn6dmCD7uuv/5B9Y=",
+        "owner": "doomemacs",
+        "repo": "modules",
+        "rev": "e48c7383038ececb2520316697cd7110c597302f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "doomemacs",
+        "ref": "main",
+        "repo": "modules",
         "type": "github"
       }
     },
@@ -116,6 +133,7 @@
       "inputs": {
         "devshell": "devshell",
         "doom-emacs": "doom-emacs",
+        "doom-modules": "doom-modules",
         "emacs-lsp-booster": "emacs-lsp-booster",
         "flake-utils": "flake-utils",
         "home-manager": "home-manager",

@@ -20,6 +20,8 @@
     };
     doom-emacs.url = "github:doomemacs/doomemacs/master";
     doom-emacs.flake = false;
+    doom-modules.url = "github:doomemacs/modules/main";
+    doom-modules.flake = false;
   };
 
   outputs = {
@@ -27,6 +29,7 @@
     nixpkgs,
     flake-utils,
     doom-emacs,
+    doom-modules,
     home-manager,
     emacs-lsp-booster, # Pass the new input to outputs
     devshell,
@@ -40,6 +43,7 @@
     mkOverlays = system: [
       emacs-lsp-booster.overlays.default # Add the booster overlay
       (final: prev: {doomEmacsRevision = doom-emacs.rev;})
+      (final: prev: {doomModulesRevision = doom-modules.rev;})
       (final: prev: {home-manager = home-manager.packages.${system}.home-manager;})
       (import ./nixpkgs/overlays/bins.nix)
     ];
