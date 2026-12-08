@@ -48,7 +48,9 @@ in {
         "spectrum"
         # "fasd"
         "utility"
-        "ssh"
+        # No "ssh" module: it starts an agent per shell and runs ssh-add at
+        # startup, so every restored pane prompts for the passphrase. The agent
+        # is a user-manager unit instead (services.ssh-agent in _home.nix).
         "completion"
         "git"
         "osx"
@@ -93,6 +95,16 @@ in {
     # overrides some of nix bins etc. How to fix?
     initContent = lib.mkMerge [
       (lib.mkOrder 550 ''
+        # Point at the user-manager agent (services.ssh-agent). Export it here
+        # because Rex restores panes with the server's startup environment,
+        # which can predate the agent. macOS keeps the socket in the per-user
+        # temp dir, not XDG_RUNTIME_DIR.
+        if [[ "$OSTYPE" == darwin* ]]; then
+          export SSH_AUTH_SOCK="$(getconf DARWIN_USER_TEMP_DIR)/ssh-agent"
+        else
+          export SSH_AUTH_SOCK="''${XDG_RUNTIME_DIR:-/run/user/$UID}/ssh-agent"
+        fi
+
         fpath=(~/code/dotfiles/nixpkgs/zfunc $fpath)
 
         # Required for gpg-agent to launch pinentry-mac for commit signing.

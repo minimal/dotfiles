@@ -5,6 +5,11 @@
 }: {
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = false;
+  # One SSH agent per user, owned by the systemd (Linux) or launchd (macOS)
+  # user manager. It outlives shells and Rex server restarts, so restored
+  # panes stop racing to start their own agent. Keys load lazily via
+  # `AddKeysToAgent yes` in ~/.ssh/config.
+  services.ssh-agent.enable = true;
   manual.manpages.enable = false; # https://github.com/nix-community/home-manager/issues/3344
   # Universal base: lightweight tools every host gets. Heavier/optional
   # stacks (langs, cloud, work) live in ./modules/* and are opted into
