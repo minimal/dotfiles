@@ -55,14 +55,14 @@ nixpkgs-update-flake: _nix-flake-lock
     nix flake update nixpkgs home-manager
 
 nix-update-safe: nix-reg-pin-latest-nixpkgs
-    ./bin/nixpkgs-update-safe
+    ./bin/nixpkgs-update-safe.bb
 
 # Refresh beads (br/bv) versions + source hashes from latest GitHub releases
 bump-beads *args:
     ./bin/bump-beads.bb {{args}}
 
 nix-update-safe-nixpkgs-only:
-    ./bin/nixpkgs-update-safe --nixpkgs-only
+    ./bin/nixpkgs-update-safe.bb --nixpkgs-only
 
 # Run nixpkgs-update-safe tests against mocked nix, git and just
 nix-update-safe-test:
